@@ -15,10 +15,7 @@ public void onPlayerMessageInfraction(ChatViolationEvent event){
     // Get the message that was detected
     String message = event.getMessage();
 
-    // Get the result of the event
-    GenericResult result = event.getResult();
-
-    // Get the result of the event
+    // Get the result of the event, if it is cancelled or allowed
     GenericResult result = event.getResult();
     
     // --------------------- Setters ---------------------
@@ -40,10 +37,7 @@ public void onPlayerCommandInfraction(CommandViolationEvent event){
     // Get the command that was detected
     String command = event.getCommand();
 
-    // Get the result of the event
-    GenericResult result = event.getResult();
-
-    // Get the result of the event
+    // Get the result of the event, if it is cancelled or allowed
     GenericResult result = event.getResult();
     
     // --------------------- Setters ---------------------
