@@ -83,7 +83,34 @@ String preLastMessage = infractionPlayer.preLastMessage();
 // Get the last message sent by the player
 String lastMessage = infractionPlayer.lastMessage();
 
+// Get the command prior to the player's last command
+String preLastCommand = infractionPlayer.preLastMessage();
+
+// Get the last command executed by the player
+String lastCommand = infractionPlayer.lastCommand();
+
+// Get the amount of flood infractions the player already has.
+int floodInfractions = infractionPlayer.getFloodInfractions();
+
+// Get the amount of regular infractions the player already has.
+int regularInfractions = infractionPlayer.getRegularInfractions();
+
+// Get the amount of spam infractions the player already has.
+int spamInfractions = infractionPlayer.getSpamInfractions();
+
 // -------------------- Setters --------------------
 // Set the player's online status
-infractionPlayer.isOnline(true);
+infractionPlayer.isOnline(boolean status);
+
+// Set the player last message
+infractionPlayer.lastMessage(String message);
+
+// Set the player last command
+infractionPlayer.lastCommand(String message);
+
+// Adds a violation to the count of a player's infraction.
+infractionPlayer.addViolation(InfractionType type);
+
+// Sets the count of any player infringement.
+infractionPlayer.setViolations(InfractionType type, int newViolationsCount);
 ```
