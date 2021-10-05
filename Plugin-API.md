@@ -77,8 +77,11 @@ String name = infractionPlayer.username();
 // An InfractionPlayer can be online or offline so that you can use its methods at any time.
 boolean online = infractionplayer.isOnline()
 
-//
+// Get the message prior to the player's last message
 String preLastMessage = infractionPlayer.preLastMessage();
+
+// Get the last message sent by the player
+String lastMessage = infractionPlayer.lastMessage();
 
 // -------------------- Setters --------------------
 // Set the player's online status
