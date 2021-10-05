@@ -69,5 +69,18 @@ InfractionPlayer infractionPlayer = InfractionPlayer.get(UUID uuid, ProxyServer 
 #### InfractionPlayer Methods
 
 ```JAVA
+// -------------------- Getters --------------------
+// Get the player's name
+String name = infractionPlayer.username();
 
+// Obtain the player's online status
+// An InfractionPlayer can be online or offline so that you can use its methods at any time.
+boolean online = infractionplayer.isOnline()
+
+//
+String preLastMessage = infractionPlayer.preLastMessage();
+
+// -------------------- Setters --------------------
+// Set the player's online status
+infractionPlayer.isOnline(true);
 ```
