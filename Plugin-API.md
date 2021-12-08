@@ -1,3 +1,5 @@
+This guide is updated for version 2.0.0 of the plugin, several things have changed that do not work in version 1.x.x.
+
 Currently the plugin has 2 events and methods to handle InfractionPlayers.
 
 ## Events
@@ -53,11 +55,13 @@ An InfractionPlayer is an object that stores a player's infringement variables.
 
 #### Get a InfractionPlayer
 ```JAVA
+Player player = event.getPlayer();
+
 // Based on a Player
-InfractionPlayer infractionPlayer = InfractionPlayer.get(Player player);
+InfractionPlayer infractionPlayer = InfractionPlayer.get(player);
 
 //Based on an UUID
-InfractionPlayer infractionPlayer = InfractionPlayer.get(UUID uuid, ProxyServer server);
+InfractionPlayer infractionPlayer = InfractionPlayer.get(player.getUniqueId());
 ```
 
 #### InfractionPlayer Methods
