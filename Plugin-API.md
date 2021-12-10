@@ -11,6 +11,14 @@ public void onPlayerMessageInfraction(ChatViolationEvent event){
     // Get the Infractionplayer that was detected in the detection
     InfractionPlayer infractionPlayer = event.getInfractionPlayer();
 
+    /**
+     * Obtain the detection performed
+     * With this object, you can get the pattern,
+     * the detected string and more.
+     * @return the detection performed
+     */
+    AbstractCheck check = event.getDetection();
+
     // Get the type of infraction of the event
     InfractionType infractionType = event.getType();
 
@@ -32,6 +40,14 @@ public void onPlayerCommandInfraction(CommandViolationEvent event){
     // --------------------- Getters ---------------------
     // Get the Infractionplayer that was detected in the detection
     InfractionPlayer infractionPlayer = event.getInfractionPlayer();
+
+    /**
+     * Obtain the detection performed
+     * With this object, you can get the pattern,
+     * the detected string and more.
+     * @return the detection performed
+     */
+    AbstractCheck check = event.getDetection();
 
     // Get the type of infraction of the event
     InfractionType infractionType = event.getType();
@@ -147,4 +163,33 @@ count.resetViolations(InfractionType... types)
 * @return the count
 */
 int violationCount = count.getCount(InfractionType type)
+```
+
+### Checks
+The checks provide useful information about the detection performed, such as the violation, the resulting pattern and other parameters.
+
+```JAVA
+/**
+* Get the InfractionType
+* @return the infraction type
+*/
+InfractionType type = check.type();
+
+/**
+* Check the detection result
+* @return the result
+*/
+boolean detected = check.isInfraction();
+
+/**
+* Gets the regex pattern by which the word was detected.
+* @return the regex pattern by which the string was detected
+*/
+String pattern = check.getPattern();
+
+/**
+* Get the word involved in the detection
+* @return the infraction word
+*/
+String infraction = check.getInfractionWord();
 ```
