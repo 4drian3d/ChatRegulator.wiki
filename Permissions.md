@@ -24,6 +24,14 @@ Prevent you from being recognized by the spam check
 
 Allows you to use any restricted command
 
+#### `chatregulator.bypass.unicode`
+
+Allows you to use all existing Unicode characters
+
+#### `chatregulator.bypass.caps`
+
+Allows you to exceed the established capitalization limit.
+
 ## Notification Permission
 
 #### `chatregulator.notifications`
