@@ -125,7 +125,7 @@ infractionPlayer.lastMessage(String message);
 // Set the player last command
 infractionPlayer.lastCommand(String message);
 ```
-## ViolationCount methods
+#### ViolationCount methods
 ```JAVA
 ViolationCount count = infractionPlayer.getViolations();
 
