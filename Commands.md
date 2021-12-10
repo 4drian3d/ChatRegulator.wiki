@@ -26,4 +26,8 @@ The available infractions are: `infractions`, `flood`, `spam` and `all`.
 
 This command will clear the chat of any player, server or the whole network in case you do not include arguments.
 
+#### `/chatregulator reload`
+
+Reload the configuration
+
 
