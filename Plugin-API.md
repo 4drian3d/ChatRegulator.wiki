@@ -22,7 +22,7 @@ public void onPlayerMessageInfraction(ChatViolationEvent event){
     
     // --------------------- Setters ---------------------
     // Sets the status of the event. Here you can cancel the event
-    event.setResult(GenericResult result);
+    event.setResult(result);
 }
 ```
 ### CommandViolationEvent
@@ -44,7 +44,7 @@ public void onPlayerCommandInfraction(CommandViolationEvent event){
     
     // --------------------- Setters ---------------------
     // Sets the status of the event. Here you can cancel the event
-    event.setResult(GenericResult result);
+    event.setResult(result);
 }
 ```
 
@@ -82,19 +82,38 @@ String preLastMessage = infractionPlayer.preLastMessage();
 String lastMessage = infractionPlayer.lastMessage();
 
 // Get the command prior to the player's last command
-String preLastCommand = infractionPlayer.preLastMessage();
+String preLastCommand = infractionPlayer.preLastCommand();
 
 // Get the last command executed by the player
 String lastCommand = infractionPlayer.lastCommand();
 
-// Get the amount of flood infractions the player already has.
-int floodInfractions = infractionPlayer.getFloodInfractions();
+/**
+* Get the time in milliseconds
+* when the player was last seen.
+* @return time in microseconds of the
+* moment when the user exited
+*/
+long lastTimeSeen = infractionPlayer.getLastSeen();
 
-// Get the amount of regular infractions the player already has.
-int regularInfractions = infractionPlayer.getRegularInfractions();
+/**
+* Get the time in milliseconds since the last message of the player
+* @return time in milliseconds since the last message
+*/
+long lastTimeSinceMessage = infractionPlayer.getTimeSinceLastMessage();
 
-// Get the amount of spam infractions the player already has.
-int spamInfractions = infractionPlayer.getSpamInfractions();
+/**
+* Get the time in milliseconds since the last command of the player
+* @return time in milliseconds since the last command
+*/
+long lastTimeSinceCommand = infractionPlayer.getTimeSinceLastCommand();
+
+/**
+* Get the violations count of the player
+* @return the violations count
+* @since 2.0.0
+*/
+ViolationCount count = infractionPlayer.getViolations();
+
 
 // -------------------- Setters --------------------
 // Set the player's online status
@@ -105,10 +124,28 @@ infractionPlayer.lastMessage(String message);
 
 // Set the player last command
 infractionPlayer.lastCommand(String message);
+```
+## ViolationCount methods
+```
+
+ViolationCount count = infractionPlayer.getViolations();
 
 // Adds a violation to the count of a player's infraction.
-infractionPlayer.addViolation(InfractionType type);
+count.addViolation(InfractionType type);
 
 // Sets the count of any player infringement.
-infractionPlayer.setViolations(InfractionType type, int newViolationsCount);
+count.setViolations(InfractionType type, int newViolationsCount);
+
+/**
+* Reset the count of infraction of any type of this player
+* @param types the types
+*/
+count.resetViolations(InfractionType... types)
+
+/**
+* Get the ammount of violations of any type
+* @param type the violation type
+* @return the count
+*/
+int violationCount = count.getCount(InfractionType type)
 ```
