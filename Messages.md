@@ -1,5 +1,7 @@
 The plugin offers full customization of the messages displayed, here you can review each message available for configuration in messages.yml
 
+All messages have support for MiniPlaceholders placeholders if installed, as of version 3.0.0
+
 ## General Messages
 
 ### Help Messages
