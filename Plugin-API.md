@@ -1,15 +1,21 @@
-This guide is updated for version 2.0.0 of the plugin, several things have changed that do not work in version 1.x.x.
+## Maven Repository
+```kotlin
+repositories {
+  mavenCentral()
+}
 
-Currently the plugin has 2 events and methods to handle InfractionPlayers.
+dependencies {
+  compileOnly("io.github.4drian3d:chatregulator-api:4.0.0")
+}
+```
 
 ## Events
 ### ChatViolationEvent
 ```JAVA
 @Subscribe
-public void onPlayerMessageInfraction(ChatViolationEvent event){
-    // --------------------- Getters ---------------------
+public void onPlayerMessageInfraction(ChatInfractionEvent event){
     // Get the Infractionplayer that was detected in the detection
-    InfractionPlayer infractionPlayer = event.getInfractionPlayer();
+    InfractionPlayer infractor = event.getInfractor();
 
     /**
      * Obtain the detection performed
@@ -17,29 +23,21 @@ public void onPlayerMessageInfraction(ChatViolationEvent event){
      * the detected string and more.
      * @return the detection performed
      */
-    AbstractCheck check = event.getDetection();
+    CheckResult getDetectionResult();
 
     // Get the type of infraction of the event
     InfractionType infractionType = event.getType();
 
     // Get the message that was detected
     String message = event.getMessage();
-
-    // Get the result of the event, if it is cancelled or allowed
-    GenericResult result = event.getResult();
-    
-    // --------------------- Setters ---------------------
-    // Sets the status of the event. Here you can cancel the event
-    event.setResult(result);
 }
 ```
 ### CommandViolationEvent
 ```JAVA
 @Subscribe
 public void onPlayerCommandInfraction(CommandViolationEvent event){
-    // --------------------- Getters ---------------------
     // Get the Infractionplayer that was detected in the detection
-    InfractionPlayer infractionPlayer = event.getInfractionPlayer();
+    InfractionPlayer infractor = event.getInfractor();
 
     /**
      * Obtain the detection performed
@@ -47,20 +45,13 @@ public void onPlayerCommandInfraction(CommandViolationEvent event){
      * the detected string and more.
      * @return the detection performed
      */
-    AbstractCheck check = event.getDetection();
+    CheckResult getDetectionResult();
 
     // Get the type of infraction of the event
     InfractionType infractionType = event.getType();
 
     // Get the command that was detected
     String command = event.getCommand();
-
-    // Get the result of the event, if it is cancelled or allowed
-    GenericResult result = event.getResult();
-    
-    // --------------------- Setters ---------------------
-    // Sets the status of the event. Here you can cancel the event
-    event.setResult(result);
 }
 ```
 
@@ -73,11 +64,10 @@ An InfractionPlayer is an object that stores a player's infringement variables.
 ```JAVA
 Player player = event.getPlayer();
 
-// Based on a Player
-InfractionPlayer infractionPlayer = InfractionPlayer.get(player);
+ChatRegulatorAPI chatRegulator = (ChatregulatorAPI) pluginInstance;
 
-//Based on an UUID
-InfractionPlayer infractionPlayer = InfractionPlayer.get(player.getUniqueId());
+// Based on a Player
+InfractionPlayer infractionPlayer = chatRegulator.getPlayerManager().getPlayer(player.getUniqueId());
 ```
 
 #### InfractionPlayer Methods
